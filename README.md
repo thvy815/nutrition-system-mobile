@@ -136,8 +136,9 @@ npm install
 Create a `.env` file in the project root:
 
 ```bash
-# Backend API (use your computer's LAN IP when testing on a real phone)
-EXPO_PUBLIC_API_BASE_URL=http://192.168.1.100:3000/api
+# Backend API: the deployed backend on Render,
+# or http://<your-LAN-IP>:3000/api for a local backend
+EXPO_PUBLIC_API_BASE_URL=https://nutrition-system-backend.onrender.com/api
 # Ingredient nutrition lookup service (search-service)
 EXPO_PUBLIC_SEARCH_SERVICE_URL=http://192.168.1.100:8000
 # Optional: run with built-in sample data, without a backend
@@ -149,7 +150,7 @@ For Google Health, the backend needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` 
 ### 8.5 Run the application
 
 ```bash
-npm start          # Expo dev server (scan the QR code with Expo Go)
+npm start          # Expo dev server (scan the QR code with Expo Go, SDK 58)
 npm run android    # Android emulator / device
 npm run ios        # iOS simulator
 npm run web        # Browser preview

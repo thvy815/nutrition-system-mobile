@@ -233,7 +233,7 @@ export function HistoryScreen() {
             <View style={styles.footerLoading}>
               <ActivityIndicator size="small" color={COLORS.primary} />
             </View>
-          ) : null
+          ) : undefined
         }
       />
     );
@@ -280,7 +280,7 @@ export function HistoryScreen() {
             <View style={styles.footerLoading}>
               <ActivityIndicator size="small" color={COLORS.primary} />
             </View>
-          ) : null
+          ) : undefined
         }
       />
     );

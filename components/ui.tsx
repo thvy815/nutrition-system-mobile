@@ -729,7 +729,7 @@ const styles = StyleSheet.create({
   scoreHint: { ...TYPOGRAPHY.small, color: COLORS.textMuted, marginTop: 4 },
 
   sheetRoot: { flex: 1, justifyContent: 'flex-end' },
-  sheetBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: COLORS.overlay },
+  sheetBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: COLORS.overlay },
   sheet: {
     backgroundColor: COLORS.surface,
     borderTopLeftRadius: BORDER_RADIUS.xl,

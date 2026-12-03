@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surfaceMuted,
     justifyContent: 'flex-end',
   },
-  heroOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(17,24,39,0.45)' },
+  heroOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(17,24,39,0.45)' },
   heroContent: { padding: SPACING.md, gap: SPACING.sm },
   heroTitle: { ...TYPOGRAPHY.h2, color: COLORS.textInverse },
   heroBadges: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },

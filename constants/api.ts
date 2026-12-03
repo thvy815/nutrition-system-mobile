@@ -6,7 +6,7 @@
  * - Android emulator: 10.0.2.2 thay cho localhost.
  */
 export const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_BASE_URL || 'http://172.20.10.2:3000/api';
+  process.env.EXPO_PUBLIC_API_BASE_URL || 'https://nutrition-system-backend.onrender.com/api';
 
 /** search-service (FastAPI) dùng để map nguyên liệu -> dinh dưỡng. */
 export const SEARCH_SERVICE_URL =
