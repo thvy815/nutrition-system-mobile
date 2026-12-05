@@ -17,6 +17,7 @@ import {
   Badge,
   LoadingState,
   EmptyState,
+  WorkoutStatsView,
 } from '../components';
 import {
   BORDER_RADIUS,
@@ -32,6 +33,12 @@ import type { MealHistoryLog, WorkoutHistorySession } from '../types/history';
 import type { RootStackParamList, RootTabParamList } from '../navigation/AppNavigator';
 
 type HistoryMode = 'nutrition' | 'workout';
+type WorkoutView = 'stats' | 'history';
+
+const WORKOUT_VIEW_OPTIONS: { value: WorkoutView; label: string; icon: 'stats-chart' | 'list' }[] = [
+  { value: 'stats', label: 'Thống kê', icon: 'stats-chart' },
+  { value: 'history', label: 'Lịch sử', icon: 'list' },
+];
 
 type NavigationProp = CompositeNavigationProp<
   BottomTabNavigationProp<RootTabParamList, 'History'>,
@@ -58,6 +65,7 @@ export function HistoryScreen() {
   const navigation = useNavigation<NavigationProp>();
 
   const [mode, setMode] = useState<HistoryMode>('nutrition');
+  const [workoutView, setWorkoutView] = useState<WorkoutView>('stats');
   const [logs, setLogs] = useState<MealHistoryLog[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -239,7 +247,7 @@ export function HistoryScreen() {
     );
   };
 
-  const renderWorkoutContent = () => {
+  const renderWorkoutList = () => {
     if (loadingWorkout) {
       return <LoadingState message="Đang tải lịch sử bài tập..." style={styles.fill} />;
     }
@@ -285,6 +293,18 @@ export function HistoryScreen() {
       />
     );
   };
+
+  const renderWorkoutContent = () => (
+    <View style={styles.fill}>
+      <Segmented
+        options={WORKOUT_VIEW_OPTIONS}
+        value={workoutView}
+        onChange={setWorkoutView}
+        style={styles.modeToggle}
+      />
+      {workoutView === 'stats' ? <WorkoutStatsView /> : renderWorkoutList()}
+    </View>
+  );
 
   return (
     <ScreenContainer

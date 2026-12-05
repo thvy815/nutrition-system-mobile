@@ -155,7 +155,7 @@ export const ExerciseDetailScreen = ({ route, navigation }: any) => {
             {exercise.muscles?.length ? (
               <View style={styles.tagRow}>
                 {exercise.muscles.map((m: any) => (
-                  <Badge key={m.id} label={m.name_en || m.name} tone="success" />
+                  <Badge key={m.id} label={m.name} tone="success" />
                 ))}
               </View>
             ) : (

@@ -7,3 +7,4 @@ export { getErrorMessage } from './api';
 export { workoutService } from './workout.service';
 export * from './dailyMenu';
 export * from './recipe';
+export { workoutStatsService } from './workoutStats.service';

@@ -128,7 +128,7 @@ export const TrainingStateCard = memo(function TrainingStateCard({
           <Text style={[styles.ringValue, { color: meta.color }]}>
             {state.readinessScore.toFixed(1)}
           </Text>
-          <Text style={styles.ringLabel}>Readiness</Text>
+          <Text style={styles.ringLabel}>Sẵn sàng</Text>
         </View>
 
         <View style={styles.flex1}>
@@ -149,19 +149,19 @@ export const TrainingStateCard = memo(function TrainingStateCard({
 
       <View style={styles.scoreList}>
         <ScoreBar
-          label="Mệt mỏi (Fatigue)"
+          label="Mệt mỏi"
           value={state.fatigueScore}
           color={METRIC_COLORS.fatigue}
           valueText={`${state.fatigueScore.toFixed(1)}/10`}
         />
         <ScoreBar
-          label="Phục hồi (Recovery)"
+          label="Phục hồi"
           value={state.recoveryScore}
           color={METRIC_COLORS.recovery}
           valueText={`${state.recoveryScore.toFixed(1)}/10`}
         />
         <ScoreBar
-          label="Hiệu suất (Performance)"
+          label="Hiệu suất"
           value={state.performanceScore}
           color={METRIC_COLORS.performance}
           valueText={`${state.performanceScore.toFixed(1)}/10`}
@@ -284,7 +284,7 @@ export function AdaptPlanSheet({
       visible={visible}
       onClose={onClose}
       title="Điều chỉnh kế hoạch"
-      subtitle="Dựa trên Fatigue, Recovery, Performance và dữ liệu Google Health"
+      subtitle="Dựa trên mức mệt mỏi, phục hồi, hiệu suất và dữ liệu Google Health"
       footer={
         preview && hasChanges ? (
           <View style={styles.footerRow}>
@@ -320,7 +320,7 @@ export function AdaptPlanSheet({
               <Text style={styles.decisionTitle}>{action.label}</Text>
             </View>
             <Badge
-              label={`Readiness ${preview.state.readinessScore}`}
+              label={`Sẵn sàng ${preview.state.readinessScore}`}
               tone={STATUS_META[preview.state.status]?.tone ?? 'neutral'}
             />
           </View>

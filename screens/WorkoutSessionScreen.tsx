@@ -223,7 +223,7 @@ const ExerciseInfo = memo(function ExerciseInfo({ exercise }: { exercise: Exerci
               <Text style={styles.subTitle}>Nhóm cơ chính</Text>
               <View style={styles.tagRow}>
                 {exercise.muscles.map((muscle) => (
-                  <Badge key={muscle.id} label={muscle.name_en} tone="success" />
+                  <Badge key={muscle.id} label={muscle.name} tone="success" />
                 ))}
               </View>
             </>
@@ -234,7 +234,7 @@ const ExerciseInfo = memo(function ExerciseInfo({ exercise }: { exercise: Exerci
               <Text style={styles.subTitle}>Nhóm cơ phụ</Text>
               <View style={styles.tagRow}>
                 {exercise.muscles_secondary.map((muscle) => (
-                  <Badge key={muscle.id} label={muscle.name_en} tone="neutral" />
+                  <Badge key={muscle.id} label={muscle.name} tone="neutral" />
                 ))}
               </View>
             </>

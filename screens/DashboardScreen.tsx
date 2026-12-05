@@ -196,7 +196,7 @@ export function DashboardScreen() {
       <Card>
         {status && trainingState ? (
           <View style={styles.readinessRow}>
-            <Badge label={`Readiness ${trainingState.readinessScore.toFixed(1)}/10`} tone={status.tone} icon={status.icon} />
+            <Badge label={`Sẵn sàng ${trainingState.readinessScore.toFixed(1)}/10`} tone={status.tone} icon={status.icon} />
             <Badge label={status.label} tone="neutral" />
             {adaptation ? <Badge label={adaptation.label} tone={adaptation.tone} icon={adaptation.icon} /> : null}
           </View>

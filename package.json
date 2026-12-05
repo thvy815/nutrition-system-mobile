@@ -6,7 +6,9 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "start:local": "EXPO_PUBLIC_API_BASE_URL=http://$(ipconfig getifaddr en0):3000/api expo start --clear",
+    "start:deploy": "EXPO_PUBLIC_API_BASE_URL=https://nutrition-system-backend.onrender.com/api expo start --clear"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.18",

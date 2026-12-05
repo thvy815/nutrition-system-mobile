@@ -472,6 +472,71 @@ export async function demoRequest(method: string, endpoint: string, body?: any) 
       updatedAt: '',
     });
   }
+  // Workout stats (demo)
+  if (path.startsWith('/workout-stats/')) {
+    const days = Number(query.get('range') || 30);
+    const m = (value: number, previous: number, higherIsBetter = true) => ({
+      value,
+      previous,
+      change: Math.round((value - previous) * 10) / 10,
+      changePercent: previous ? Math.round(((value - previous) / previous) * 1000) / 10 : null,
+      trend: value > previous ? 'up' : value < previous ? 'down' : 'flat',
+      higherIsBetter,
+    });
+    const dayStr = (back: number) => new Date(Date.now() - back * 86400000).toISOString().slice(0, 10);
+    if (path === '/workout-stats/overview') {
+      return wrap({
+        range: days, from: dayStr(days - 1), to: dayStr(0), hasData: true,
+        metrics: {
+          sessions: m(5, 3), trainingDays: m(4, 3), totalMinutes: m(62, 40), totalCalories: m(340, 0),
+          totalSets: m(18, 12), totalReps: m(210, 150), avgDifficulty: m(6.2, 7, false), avgPerformance: m(7.4, 6.8),
+        },
+        streak: { current: 3, longest: 6 }, weeklyStreak: { current: 2, longest: 3, minRate: 80 }, bestDay: { date: dayStr(2), calories: 120 },
+      });
+    }
+    if (path === '/workout-stats/trend') {
+      return wrap({
+        range: days, groupBy: 'day',
+        points: Array.from({ length: Math.min(days, 30) }, (_, i) => ({
+          date: dayStr(Math.min(days, 30) - 1 - i), sessions: i % 3 === 0 ? 1 : 0, trainingDays: i % 3 === 0 ? 1 : 0,
+          minutes: i % 3 === 0 ? 10 + (i % 5) * 3 : 0, calories: i % 3 === 0 ? 50 + (i % 5) * 15 : 0,
+          avgDifficulty: null, avgPerformance: null, avgFatigueImpact: null,
+        })),
+      });
+    }
+    if (path === '/workout-stats/breakdown') {
+      return wrap({
+        range: days, totalSessions: 5,
+        muscleGroups: [
+          { name: 'Ngực', count: 3, minutes: 24, percent: 38 },
+          { name: 'Đùi trước', count: 3, minutes: 30, percent: 38 },
+          { name: 'Mông', count: 2, minutes: 18, percent: 24 },
+        ],
+        intensity: [{ name: 'moderate', count: 4, minutes: 40, percent: 80 }, { name: 'light', count: 1, minutes: 8, percent: 20 }],
+        focus: [], topExercises: [
+          { exerciseId: 101, name: 'Hít đất (Push-up)', count: 3, calories: 120, avgPerformance: 7 },
+          { exerciseId: 201, name: 'Squat', count: 2, calories: 128, avgPerformance: 7.8 },
+        ],
+      });
+    }
+    if (path === '/workout-stats/exercise-progress') {
+      return wrap({
+        range: days, exerciseId: Number(query.get('exerciseId') || 101), name: 'Hít đất (Push-up)',
+        points: [8, 10, 12].map((reps, i) => ({ date: dayStr(14 - i * 5), sets: 3, reps, durationMinutes: 8, calories: 40, difficulty: 7 - i * 0.5, performance: 6 + i })),
+        change: { reps: m(12, 8), performance: m(8, 6), difficulty: m(6, 7, false) },
+      });
+    }
+    if (path === '/workout-stats/plan-adherence') {
+      return wrap({
+        weeks: [60, 75, 80, 100].map((r, i) => ({ week: i + 1, weekStartDate: dayStr(28 - i * 7), isActive: i === 3, workoutDays: 4, completedDays: Math.round(r / 25), skippedDays: 0, completionRate: r, targetCalories: 1000, plannedCalories: 900, burnedCalories: r * 8 })),
+        averageCompletionRate: 79,
+      });
+    }
+    if (path === '/workout-stats/state-history') {
+      return wrap({ range: days, points: [0, 1, 2].map((i) => ({ date: dayStr(6 - i * 3), readiness: 6 + i * 0.5, fatigue: 5 - i * 0.5, recovery: 6 + i * 0.7, status: 'ok', action: null })) });
+    }
+  }
+
   if (path === '/workout-session/history') {
     return wrap({
       sessions: [

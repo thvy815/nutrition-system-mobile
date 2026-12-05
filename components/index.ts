@@ -22,3 +22,4 @@ export {
   TONE_COLORS,
 } from './ui';
 export type { Tone } from './ui';
+export { WorkoutStatsView } from './WorkoutStats';
